@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="app-version" content="c3fe3cfc8b">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sparkle Kingdom">
+<meta name="theme-color" content="#ffd9ec">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Sparkle Kingdom</title>
+<link rel="stylesheet" href="css/style.css?v=c3fe3cfc8b">
+</head>
+<body data-scene="start">
+<div id="app">
+  <svg id="stage" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+    <defs id="defs"></defs>
+    <g id="scene"></g>
+    <g id="fx"></g>
+  </svg>
+
+  <div id="hud">
+    <button id="homeBtn" class="hud-btn" aria-label="Go outside to the kingdom"></button>
+    <button id="helpBtn" class="hud-btn" aria-label="Say it again"></button>
+    <button id="missionBtn" class="hud-btn" aria-label="My mission"></button>
+    <button id="needsBtn" class="hud-btn" aria-label="How is the princess feeling?"></button>
+    <div id="restMeter" aria-label="Play time left" hidden></div>
+    <div id="starJar" aria-label="Stars"><span class="jar-icon"></span><span id="starCount">0</span></div>
+    <button id="musicBtn" class="hud-btn" aria-label="Music on or off"></button>
+    <button id="grownBtn" class="hud-btn small" aria-label="Grown-ups: press and hold">
+      <svg viewBox="0 0 40 40"><circle class="ring" cx="20" cy="20" r="17"/></svg>
+    </button>
+  </div>
+
+  <div id="curtain"></div>
+  <div id="missionCard" class="hidden" role="dialog" aria-label="Mission"></div>
+  <div id="needsCard" class="hidden" role="dialog" aria-label="Princess needs"></div>
+  <div id="shopCard" class="hidden" role="dialog" aria-label="Star shop"></div>
+  <div id="rotate" aria-label="Turn the phone sideways">
+    <svg viewBox="0 0 200 200"><path d="M150 40 A70 70 0 0 1 170 120" fill="none" stroke="#ff7fb2" stroke-width="8" stroke-linecap="round"/><path d="M178 108 L170 126 L156 112" fill="none" stroke="#ff7fb2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <g class="ph"><rect x="70" y="40" width="60" height="120" rx="12" fill="#fff" stroke="#9a7fe0" stroke-width="7"/><rect x="80" y="54" width="40" height="88" rx="4" fill="#ffd1e8"/><circle cx="100" cy="150" r="4" fill="#9a7fe0"/>
+        <path d="M100 96 C92 88 88 82 92 78 C95 75 99 77 100 80 C101 77 105 75 108 78 C112 82 108 88 100 96Z" fill="#ff7fb2"/></g></svg>
+    <div>Turn sideways to play!</div>
+  </div>
+
+  <div id="start">
+    <svg id="startArt" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid meet"></svg>
+    <button id="playBtn" aria-label="Play"></button>
+    <button id="bringBtn" class="hidden" type="button">Grown-ups: bring saved progress here</button>
+    <div id="pickRow" aria-label="Choose your princess"></div>
+    <div id="nameCard" class="hidden"></div>
+  </div>
+
+  <div id="parent" class="hidden" role="dialog" aria-label="Grown-up corner">
+    <div class="panel">
+      <h2>Grown-up corner</h2>
+      <div class="pnames"><span>Princess names</span><div id="pNames"></div></div>
+      <label>Unicorn name <input id="uName" maxlength="14" autocomplete="off"></label>
+      <label>Bedtime goodnight from <input id="gName" maxlength="30" autocomplete="off" placeholder="Mommy and Daddy"></label>
+      <label class="row"><input type="checkbox" id="voiceToggle"> Spoken words &amp; instructions</label>
+      <label>Voice <select id="voicePick"></select></label>
+      <label>Voice pitch <input type="range" id="voicePitch" min="0.8" max="1.7" step="0.05"></label>
+      <label>Voice speed <input type="range" id="voiceRate" min="0.7" max="1.15" step="0.05"></label>
+      <button id="voiceTest" class="ok" type="button">Test voice</button>
+      <p class="tip">For a more natural voice on iPhone: Settings → Accessibility → Spoken Content → Voices → English, download "Ava (Premium)" or "Zoe (Premium)", then pick it here.</p>
+      <label class="row"><input type="checkbox" id="musicToggle"> Background music</label>
+      <label class="row"><input type="checkbox" id="needsToggle"> Princess needs (hungry, sleepy, potty…)</label>
+      <label class="row"><input type="checkbox" id="plainToggle"> Simpler pictures (turn on if the game feels slow)</label>
+      <p class="tip"><span id="lookNote"></span> <button id="lookReset" class="ok" type="button" hidden>Try the full look again</button></p>
+      <label class="row"><input type="checkbox" id="restOn"> Rest time</label>
+      <label id="playMinsRow">Rest after <b id="playMinsLbl">20</b> minutes of play<input type="range" id="playMins" min="1" max="30" step="1"></label>
+      <p class="tip">When play time is up, a goodnight screen shows for an hour. To wake the game early, press and hold the moon, then answer a times-table question. This corner asks the same kind of question, so the minutes can only be changed by a grown-up. Changing them restarts the play-time count.</p>
+      <button id="progressBtn" type="button" style="display:block;width:100%;margin:10px 0;padding:10px;border:0;border-radius:12px;background:#8f63d6;color:#fff;font:700 16px var(--font)">Learning progress</button>
+      <p class="tip">Tip: on iPad, turn off Silent Mode for sound. Add to Home Screen for full-screen play.</p>
+      <details id="saveBox">
+        <summary>Saved progress and grown-up gifts</summary>
+        <p class="tip" id="saveNow"></p>
+        <p class="tip">Progress is kept only in this browser on this device. The same game opened from the Home Screen, from Safari or from a link inside another app each keep their own progress.</p>
+        <b class="sub">Earlier copies kept on this device</b>
+        <div id="snapList"></div>
+        <b class="sub">Move progress from another browser or device</b>
+        <p class="tip">Where the old progress is: Copy save code. Where she plays now: paste it below and add it. The fuller game is kept whole and the other one's stars, pets and unlocked things are added to it.</p>
+        <button id="codeCopy" type="button" class="ok">Copy save code</button>
+        <textarea id="codeBox" rows="3" placeholder="Paste a save code here" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Save code"></textarea>
+        <button id="codeUse" type="button" class="ok">Add the pasted save to this game</button>
+        <p class="tip" id="codeMsg" role="status"></p>
+        <b class="sub">Grown-up gifts</b>
+        <p class="tip">Change a number and press Done. A new pet costs 10 stars after the first one, which is free.</p>
+        <label>Stars <input type="number" id="gStars" inputmode="numeric" min="0" max="9999"></label>
+        <label>Mission medals <input type="number" id="gMedals" inputmode="numeric" min="0" max="999"></label>
+        <label>Brave nights in her own bed <input type="number" id="gNights" inputmode="numeric" min="0" max="999"></label>
+        <label class="row"><input type="checkbox" id="gMane"> Starlight mane unlocked</label>
+        <label class="row"><input type="checkbox" id="gShop"> Everything in the star shop unlocked</label>
+      </details>
+      <p class="tip">Start over keeps a copy first. It can be brought back from Saved progress.</p>
+      <div class="buttons">
+        <button id="resetBtn" class="danger">Start over…</button>
+        <button id="closeParent" class="ok">Done</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/core.js?v=c3fe3cfc8b"></script>
+<script src="js/data.js?v=c3fe3cfc8b"></script>
+<script src="js/audio.js?v=c3fe3cfc8b"></script>
+<script src="js/state.js?v=c3fe3cfc8b"></script>
+<script src="js/look.js?v=c3fe3cfc8b"></script>
+<script src="js/art-base.js?v=c3fe3cfc8b"></script>
+<script src="js/art-chars.js?v=c3fe3cfc8b"></script>
+<script src="js/art-world.js?v=c3fe3cfc8b"></script>
+<script src="js/art-items.js?v=c3fe3cfc8b"></script>
+<script src="js/art-food.js?v=c3fe3cfc8b"></script>
+<script src="js/art-extra.js?v=c3fe3cfc8b"></script>
+<script src="js/art-night.js?v=c3fe3cfc8b"></script>
+<script src="js/fx.js?v=c3fe3cfc8b"></script>
+<script src="js/actors.js?v=c3fe3cfc8b"></script>
+<script src="js/cam.js?v=c3fe3cfc8b"></script>
+<script src="js/missions.js?v=c3fe3cfc8b"></script>
+<script src="js/spell.js?v=c3fe3cfc8b"></script>
+<script src="js/needs.js?v=c3fe3cfc8b"></script>
+<script src="js/learn.js?v=c3fe3cfc8b"></script>
+<script src="js/school-more.js?v=c3fe3cfc8b"></script>
+<script src="js/school-math2.js?v=c3fe3cfc8b"></script>
+<script src="js/photos.js?v=c3fe3cfc8b"></script>
+<script src="js/shop.js?v=c3fe3cfc8b"></script>
+<script src="js/pets.js?v=c3fe3cfc8b"></script>
+<script src="js/scenes/kingdom.js?v=c3fe3cfc8b"></script>
+<script src="js/scenes/unicorn.js?v=c3fe3cfc8b"></script>
+<script src="js/scenes/dressup.js?v=c3fe3cfc8b"></script>
+<script src="js/scenes/garden.js?v=c3fe3cfc8b"></script>
+<script src="js/scenes/bakery.js?v=c3fe3cfc8b"></script>
+<script src="js/scenes/room.js?v=c3fe3cfc8b"></script>
+<script src="js/scenes/tea.js?v=c3fe3cfc8b"></script>
+<script src="js/scenes/ball.js?v=c3fe3cfc8b"></script>
+<script src="js/scenes/bath.js?v=c3fe3cfc8b"></script>
+<script src="js/scenes/spellbook.js?v=c3fe3cfc8b"></script>
+<script src="js/scenes/christmas.js?v=c3fe3cfc8b"></script>
+<script src="js/scenes/bedtime.js?v=c3fe3cfc8b"></script>
+<script src="js/scenes/hands.js?v=c3fe3cfc8b"></script>
+<script src="js/scenes/drive.js?v=c3fe3cfc8b"></script>
+<script src="js/scenes/space.js?v=c3fe3cfc8b"></script>
+<script src="js/scenes/bugs.js?v=c3fe3cfc8b"></script>
+<script src="js/scenes/candy.js?v=c3fe3cfc8b"></script>
+<script src="js/scenes/mermaid.js?v=c3fe3cfc8b"></script>
+<script src="js/scenes/tv.js?v=c3fe3cfc8b"></script>
+<script src="js/scenes/pets.js?v=c3fe3cfc8b"></script>
+<script src="js/town.js?v=c3fe3cfc8b"></script>
+<script src="js/town2.js?v=c3fe3cfc8b"></script>
+<script src="js/scenes/park.js?v=c3fe3cfc8b"></script>
+<script src="js/scenes/cruise.js?v=c3fe3cfc8b"></script>
+<script src="js/scenes/yard.js?v=c3fe3cfc8b"></script>
+<script src="js/scenes/playroom.js?v=c3fe3cfc8b"></script>
+<script src="js/scenes/sleepover.js?v=c3fe3cfc8b"></script>
+<script src="js/scenes/cafe.js?v=c3fe3cfc8b"></script>
+<script src="js/scenes/holiday.js?v=c3fe3cfc8b"></script>
+<script src="js/scenes/animals.js?v=c3fe3cfc8b"></script>
+<script src="js/scenes/explore.js?v=c3fe3cfc8b"></script>
+<script src="js/scenes/play.js?v=c3fe3cfc8b"></script>
+<script src="js/scenes/play2.js?v=c3fe3cfc8b"></script>
+<script src="js/scenes/play3.js?v=c3fe3cfc8b"></script>
+<script src="js/rest.js?v=c3fe3cfc8b"></script>
+<script src="js/main.js?v=c3fe3cfc8b"></script>
+</body>
+</html>
